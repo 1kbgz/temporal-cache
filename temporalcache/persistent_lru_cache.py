@@ -51,7 +51,7 @@ except ImportError:  # pragma: no cover
 # LRU Cache function decorator
 ################################################################################
 
-_CacheInfo = namedtuple("CacheInfo", ["hits", "misses", "maxsize", "currsize"])  # ty: ignore[mismatched-type-name]
+_CacheInfo = namedtuple("CacheInfo", ["hits", "misses", "maxsize", "currsize"])
 _KWD_MARK = (object(),)
 _FAST_TYPES = frozenset({int, str, frozenset, type(None)})
 
