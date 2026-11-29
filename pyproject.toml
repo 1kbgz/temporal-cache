@@ -157,6 +157,7 @@ verbose = true
 abi3 = true
 module = "temporalcache"
 path = "."
+env = { PYO3_BUILD_EXTENSION_MODULE = "1" }
 
 [tool.hatch.build.targets.sdist]
 packages = [
