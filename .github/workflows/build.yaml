@@ -161,13 +161,8 @@ jobs:
       - name: Test source distribution
         uses: actions-ext/python/test-sdist@d8fa97566b70553350d6745e8b0a62db2e3c9cae
         with:
-<<<<<<< before updating
           module: temporalcache
-        if: matrix.name == 'ubuntu-24.04'
-=======
-          module: temporal_cache
         if: matrix.platform.name == 'ubuntu-24.04' && matrix.python.primary
->>>>>>> after updating
 
       - name: Upload distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
