@@ -52,7 +52,6 @@ except ImportError:  # pragma: no cover
 ################################################################################
 
 _CacheInfo = namedtuple("CacheInfo", ["hits", "misses", "maxsize", "currsize"])
-_KWD_MARK = (object(),)
 _FAST_TYPES = frozenset({int, str, frozenset, type(None)})
 
 
@@ -71,6 +70,15 @@ class _HashedSeq(list):
 
     def __hash__(self):
         return self.hashvalue
+
+    def __setstate__(self, state):
+        # The saved hash may come from a process with a different hash seed.
+        self.hashvalue = hash(tuple(self))
+
+
+# A private class retains its identity across pickle round trips. Reuse a
+# class known to earlier versions so they can still open the cache file.
+_KWD_MARK = (_HashedSeq,)
 
 
 def _make_key(
