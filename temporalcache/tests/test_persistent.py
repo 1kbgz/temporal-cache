@@ -7,7 +7,32 @@
 #
 import datetime
 import os
+import subprocess
+import sys
 from tempfile import NamedTemporaryFile
+
+
+def test_persistent_keys_survive_process_restart(tmp_path):
+    program = """
+import sys
+from temporalcache.persistent_lru_cache import persistent_lru_cache
+
+@persistent_lru_cache(sys.argv[1])
+def identify(*args, **kwargs):
+    return sys.argv[2]
+
+assert identify("abc", 42) == "first"
+assert identify("abc", label="xyz") == "first"
+assert identify("abc", "label", "xyz") == "first"
+assert identify.cache_info().currsize == 3
+"""
+    for seed, name in [("1", "first"), ("2", "second")]:
+        subprocess.run(
+            [sys.executable, "-c", program, str(tmp_path / "cache"), name],
+            check=True,
+            env=dict(os.environ, PYTHONHASHSEED=seed),
+        )
+
 
 if os.name != "nt":
 
